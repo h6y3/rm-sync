@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rm-sync"
+version = "0.1.0"
+description = "Backup and convert reMarkable tablets to local PDF"
+readme = "README.md"
+authors = [
+    { name = "User", email = "user@example.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "pypdf>=3.0.0",
+    "rich>=13.0.0",  # For nice CLI output
+    "rmc @ git+https://github.com/h6y3/rmc.git@fix/add-highlight-color", 
+]
+
+[project.scripts]
+rm-sync = "rm_sync.cli:cli"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rm_sync"]
